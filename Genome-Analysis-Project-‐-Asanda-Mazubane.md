@@ -18,3 +18,21 @@ The project plan summarises the outlines of the project (aim, data and sample ty
 - Which annotated pathways are activated in serum, and how do they relate to known virulence or stress‑response mechanisms?
 
 ---
+
+## Data Types and Sample Types Required
+
+| Analysis Component | Data Type(s) Needed | Sample Type(s) | Description / Purpose |
+|-------------------|---------------------|----------------|------------------------|
+| **Genome Assembly** | PacBio long‑read FASTQ files | *E. faecium* E745 genomic DNA | Required to build the de novo long‑read assembly. |
+|                   | Illumina short‑read FASTQ files | *E. faecium* E745 genomic DNA | Used for polishing and correcting assembly errors. |
+| **Assembly Evaluation** | Assembled genome (FASTA) | — | Input for QUAST, coverage estimation, and error inspection. |
+| **Genome Annotation** | Assembled genome (FASTA) | — | Prokka uses this to predict CDS, RNAs, and functional elements. |
+|                   | Annotation files (GFF, GBK) | — | Output used for RNA‑seq and synteny analyses. |
+| **Synteny Comparison** | Reference genome(s) of related *E. faecium* strains (FASTA + GFF) | Related *E. faecium* strains | Used to compare genome structure and conserved regions. |
+| **RNA‑seq Analysis** | Paired‑end RNA‑seq FASTQ files | *E. faecium* E745 grown in rich medium (BHI) | Condition 1 for differential expression. |
+|                   | Paired‑end RNA‑seq FASTQ files | *E. faecium* E745 grown in heat‑inactivated human serum | Condition 2 for differential expression. |
+|                   | BAM alignment files | — | Generated after mapping reads to the assembled genome. |
+|                   | Gene‑level count matrices | — | Input for DESeq2. |
+|                   | DESeq2 results tables | — | Output for interpretation and comparison with the study. |
+
+---

@@ -20,7 +20,7 @@ The project plan summarises the outlines of the project (aim, data and sample ty
 ---
 
 ## Data Types and Sample Types Required
-(*generated with the help of AI)
+*(generated with the help of AI)*
 
 | Analysis Component | Data Type(s) Needed | Sample Type(s) | Description / Purpose |
 |-------------------|---------------------|----------------|------------------------|

@@ -197,5 +197,6 @@ This project includes (mandatory):
 
 <details>
 
+---
 
 <img src="https://github.com/user-attachments/assets/8820c7d9-e697-4e21-8cf3-783799919980" style="max-width:100%;">

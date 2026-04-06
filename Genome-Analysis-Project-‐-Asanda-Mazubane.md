@@ -195,5 +195,8 @@ This project includes (mandatory):
 
 <img src="https://github.com/user-attachments/assets/178166d2-81ee-465d-8ef4-9099740bd251" style="max-width:100%;">
 
+<img src="https://github.com/user-attachments/assets/9DV6vma5gdVTj3v5GaWJw.png" style="max-width:100%; height:auto;">
+
+
 <details>
 

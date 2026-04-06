@@ -15,7 +15,7 @@ The project plan summarises the outlines of the project (aim, data and sample ty
 ### My specific research questions:
 - Which genes are differentially expressed when *E.faecium E745* is grown in human serum vs BHI (rich medium)?
 - Does serum exposure induce genes associated with host adaptation or immune evasion?
-(- Which annotated pathways are activated in serum, and how do they relate to known virulence or stress‑response mechanisms?)
+- (Which annotated pathways are activated in serum, and how do they relate to known virulence or stress‑response mechanisms?)
 
 ---
 
@@ -193,12 +193,12 @@ This project includes (mandatory):
 
 *flowchart generated using draw.io*
 
-<img src="https://github.com/user-attachments/assets/178166d2-81ee-465d-8ef4-9099740bd251" style="max-width:100%;">
+<img src="https://github.com/user-attachments/assets/5cc2f196-d694-4ad9-a2d9-7e2e8733a67f" style="max-width:100%;">
 
 </details>
 
 ---
-<img src="https://github.com/user-attachments/assets/5cc2f196-d694-4ad9-a2d9-7e2e8733a67f" style="max-width:100%;">
+
 
 
 

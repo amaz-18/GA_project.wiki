@@ -190,7 +190,9 @@ This project includes (mandatory):
 
 <details>
   <summary><h2>Workflow diagram</h2></summary>
+
 *flowchart generated using draw.io*
+
 <img src="https://github.com/user-attachments/assets/178166d2-81ee-465d-8ef4-9099740bd251" style="max-width:100%;">
 
 <details>

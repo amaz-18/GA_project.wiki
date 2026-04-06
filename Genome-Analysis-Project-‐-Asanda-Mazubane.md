@@ -132,6 +132,7 @@ This project includes (mandatory):
 | 8 | Interpretation and comparison with paper | — |
 
 ### *Reads Preprocessing:*
+
 **Input**
 - Raw RNA‑seq reads (*fastq*) from BHI and serum conditions
 
@@ -143,6 +144,7 @@ This project includes (mandatory):
 - Cleaned RNA‑seq reads (*fastq*)
 
 ### *RNA-seq alignment against assembled genome:*
+
 **Input**
 - Cleaned RNA‑seq reads (*fastq*)
 - Annotated genome (*fasta*, *gff*)
@@ -156,6 +158,7 @@ This project includes (mandatory):
 - Alignment statistics (*txt*)
 
 ### *RNA‑seq Read Counting (HTSeq, paired‑end reads):*
+
 **Input**
 - Aligned RNA‑seq reads (*bam*)  
 - Genome annotation (*gff*)
@@ -167,6 +170,7 @@ This project includes (mandatory):
 - Gene‑level count matrix (*tsv*)
 
 ### *Differential expression:*
+
 **Input**
 - Gene‑level count matrix (*tsv/csv*)
 - Sample metadata (*csv*)
@@ -185,3 +189,4 @@ This project includes (mandatory):
 ---
 
 
+<img width="3334" height="2826" alt="Genome analysis drawio (1)" src="https://github.com/user-attachments/assets/178166d2-81ee-465d-8ef4-9099740bd251" />

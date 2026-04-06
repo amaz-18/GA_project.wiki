@@ -199,6 +199,12 @@ This project includes (mandatory):
 
 ---
 
+<details>
+  <summary><h2>Timeline & Checkpoints</h2></summary>
+
+</details>
+
+---
 
 
 

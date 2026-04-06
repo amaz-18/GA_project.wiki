@@ -19,37 +19,169 @@ The project plan summarises the outlines of the project (aim, data and sample ty
 
 ---
 
-## Data and Sample Types Required
-*(generated with the help of AI)*
+<details>
+  <summary><h2>Analyses (steps, software, input/output etc.)</h2></summary>
 
-| Analysis Component | Data Type(s) Needed | Sample Type(s) | Description / Purpose |
-|-------------------|---------------------|----------------|------------------------|
-| **Genome Assembly** | PacBio long‑read FASTQ files | *E. faecium* E745 genomic DNA | Required to build the de novo long‑read assembly. |
-|                   | Illumina short‑read FASTQ files | *E. faecium* E745 genomic DNA | Used for polishing and correcting assembly errors. |
-| **Assembly Evaluation** | Assembled genome (FASTA) | — | Input for QUAST, coverage estimation, and error inspection. |
-| **Genome Annotation** | Assembled genome (FASTA) | — | Prokka uses this to predict CDS, RNAs, and functional elements. |
-|                   | Annotation files (GFF, GBK) | — | Output used for RNA‑seq and synteny analyses. |
-| **Synteny Comparison** | Reference genome(s) of related *E. faecium* strains (FASTA + GFF) | Related *E. faecium* strains | Used to compare genome structure and conserved regions. |
-| **RNA‑seq Analysis** | Paired‑end RNA‑seq FASTQ files | *E. faecium* E745 grown in rich medium (BHI) | Condition 1 for differential expression. |
-|                   | Paired‑end RNA‑seq FASTQ files | *E. faecium* E745 grown in heat‑inactivated human serum | Condition 2 for differential expression. |
-|                   | BAM alignment files | — | Generated after mapping reads to the assembled genome. |
-|                   | Gene‑level count matrices | — | Input for DESeq2. |
-|                   | DESeq2 results tables | — | Output for interpretation and comparison with the study. |
+This project includes (mandatory):
+- **Genome assembly with PacBio reads**  
+- **Assembly evaluation**  
+- **Structural and functional annotation**  
+- **Synteny comparison with a closely related genome**  
+- **Reads preprocessing (QC + trimming)**  
+- **RNA‑seq alignment against the assembled genome**  
+- **Differential expression analysis (serum vs rich medium)**
 
 ---
-## Input/Output Workflow table
 
-## Input → Process → Output Workflow
+## **A. Genome Assembly Workflow**
 
-| Analysis Component | Input Data / Samples | Process / Tools | Output Data / Files |
-|--------------------|----------------------|------------------|----------------------|
-| **Genome Assembly (PacBio)** | PacBio long‑read FASTQ; Illumina short‑read FASTQ | Long‑read assembly (Canu/Flye); hybrid gap closing (SPAdes); polishing (BWA, samtools, bcftools) | Final assembled genome (FASTA: chromosome + plasmids) |
-| **Assembly Evaluation** | Assembled genome (FASTA); Illumina reads (FASTQ) | QUAST metrics; coverage estimation (samtools); error inspection (bcftools) | Quality report (HTML/TSV); coverage stats (TXT/BAM); variant calls (VCF) |
-| **Structural & Functional Annotation** | Polished genome assembly (FASTA) | Prokka annotation | Annotated genome (GFF, GBK, FAA, FNA); gene lists & functional summaries |
-| **Synteny Comparison** | Annotated genome (FASTA + GFF); reference genome(s) (FASTA + GFF) | Whole‑genome alignment (BLASTN or MUMmer); synteny visualisation (ACT) | Synteny alignment files; ACT visualisation plots (PNG/SVG) |
-| **Reads Preprocessing (QC + Trimming)** | Raw RNA‑seq FASTQ (BHI + serum conditions) | FastQC quality check; Trimmomatic trimming | Cleaned RNA‑seq FASTQ |
-| **RNA‑seq Alignment** | Cleaned RNA‑seq FASTQ; annotated genome (FASTA/GFF) | Alignment with HISAT2 or BWA; sorting/indexing with samtools | BAM alignment files; alignment statistics |
-| **Differential Expression (Serum vs BHI)** | Count matrix (CSV/TSV); sample metadata | DESeq2 normalisation + statistical testing; visualisation (R/ggplot2) | DE tables; volcano plots; heatmaps; pathway enrichment results |
+| Step | Description | Software | Notes |
+|------|-------------|----------|-------|
+| 1 | Download PacBio reads (ENA PRJEB19025) | — | Required for assembly |
+| 2 | Long‑read assembly | Canu | Paper used Celera |
+| 3 | Hybrid gap closing | SPAdes | Paper used SPAdes |
+| 4 | Assembly polishing | BWA, samtools, bcftools | Align Illumina reads to correct errors |
+| 5 | Generate final assembly | — | Produces chromosome + plasmids |
+
+**Input**
+- PacBio long‑read (*fastq* - *E. faecium* E745 genomic DNA)
+- Illumina short‑read (*fastq* - for polishing)
+
+**Process**
+- Long‑read assembly using **Canu**
+- Hybrid gap closing with **SPAdes**
+- Polishing with **BWA**, **samtools**, **bcftools**
+
+**Output**
+- Final assembled genome (*fasta*) containing chromosome and plasmids
+---
+
+## **B. Assembly Evaluation**
+
+| Step | Description | Software |
+|------|-------------|----------|
+| 1 | Assembly quality metrics | QUAST |
+| 2 | Coverage estimation | samtools |
+| 3 | Error inspection | samtools, bcftools |
+
+**Input**
+- Assembled genome (*fasta*)
+- Illumina reads (*fastq*)
+
+**Process**
+- Quality assessment with **QUAST**
+- Coverage estimation using **samtools**
+- Error inspection using **bcftools**
+
+**Output**
+- Quality metrics report (*html*, *tsv*)
+- Coverage depth statistics (*txt*, *bam*)
+- Variant calls (*vcf*)
+---
+
+## **C. Structural & Functional Annotation**
+
+| Step | Description | Software |
+|------|-------------|----------|
+| 1 | Predict genes, CDS, RNAs | Prokka |
+| 2 | Generate GFF files | Prokka | Used for RNA‑seq alignment and synteny |
+
+**Input**
+- Polished genome assembly (*fasta*)
+
+**Process**
+- Gene prediction and functional annotation using **Prokka**
+
+**Output**
+- Annotated genome files (*gff*)
+- Functional gene lists and summary tables (*txt*, *tsv/csv*)
+---
+
+## **D. Synteny Comparison**
+
+| Step | Description | Software |
+|------|-------------|----------|
+| 1 | Identify a closely related *E. faecium* genome | NCBI GenBank |
+| 2 | Generate whole‑genome alignment (pairwise) | **BLASTN** |
+| 3 | Synteny visualisation | **ACT (Artemis Comparison Tool)** |
+
+**Input**
+- Annotated genome (*fasta*, *gff*)
+- Reference genome(s) of related *E. faecium* strains (*fasta*, *gff*)
+
+**Process**
+- Whole‑genome alignment using **BLASTN**
+- Synteny visualisation using **ACT**
+
+**Output**
+- Synteny alignment files (*act project files*)
+- Synteny plots (*png*)
+---
+
+## **E. RNA‑seq Differential Expression Workflow**
+
+| Step | Description | Software |
+|------|-------------|----------|
+| 1 | Download Illumina RNA‑seq paired-end reads  | — |
+| 2 | Quality control | FastQC |
+| 3 | Reads preprocessing/Trimming | Trimmomatic |
+| 4 | Alignment to *my assembled genome* | BWA |
+| 5 | Read counting | HTSeq |
+| 6 | Differential expression | DESeq2 (R) |
+| 7 | Visualisation | R, ggplot2 etc. |
+| 8 | Interpretation and comparison with paper | — |
+
+### *Reads Preprocessing:*
+**Input**
+- Raw RNA‑seq reads (*fastq*) from BHI and serum conditions
+
+**Process**
+- Quality control with **FastQC**
+- Adapter and quality trimming using **Trimmomatic**
+
+**Output**
+- Cleaned RNA‑seq reads (*fastq*)
+
+### *RNA-seq alignment against assembled genome:*
+**Input**
+- Cleaned RNA‑seq reads (*fastq*)
+- Annotated genome (*fasta*, *gff*)
+
+**Process**
+- Alignment using **BWA**
+- Sorting and indexing with **samtools**
+
+**Output**
+- Aligned reads (*bam*)
+- Alignment statistics (*txt*)
+
+### *RNA‑seq Read Counting (HTSeq, paired‑end reads):*
+**Input**
+- Aligned RNA‑seq reads (*bam*)  
+- Genome annotation (*gff*)
+
+**Process**
+- Gene‑level read counting using **HTSeq‑count**
+
+**Output**
+- Gene‑level count matrix (*tsv*)
+
+### *Differential expression:*
+**Input**
+- Gene‑level count matrix (*tsv/csv*)
+- Sample metadata (*csv*)
+
+**Process**
+- Normalisation and statistical testing using **DESeq2**
+- Visualisation using **R**(*ggplot2*)
+
+**Output**
+- Differential expression tables (*csv*)
+- Volcano plots and heatmaps (*png*)
+- Pathway enrichment results (*tsv/csv*, *png*)
+
+</details>
 
 ---
+
 

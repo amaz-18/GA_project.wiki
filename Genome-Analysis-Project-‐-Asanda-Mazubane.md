@@ -37,3 +37,19 @@ The project plan summarises the outlines of the project (aim, data and sample ty
 |                   | DESeq2 results tables | — | Output for interpretation and comparison with the study. |
 
 ---
+## Input/Output Workflow table
+
+## Input → Process → Output Workflow
+
+| Analysis Component | Input Data / Samples | Process / Tools | Output Data / Files |
+|--------------------|----------------------|------------------|----------------------|
+| **Genome Assembly (PacBio)** | PacBio long‑read FASTQ; Illumina short‑read FASTQ | Long‑read assembly (Canu/Flye); hybrid gap closing (SPAdes); polishing (BWA, samtools, bcftools) | Final assembled genome (FASTA: chromosome + plasmids) |
+| **Assembly Evaluation** | Assembled genome (FASTA); Illumina reads (FASTQ) | QUAST metrics; coverage estimation (samtools); error inspection (bcftools) | Quality report (HTML/TSV); coverage stats (TXT/BAM); variant calls (VCF) |
+| **Structural & Functional Annotation** | Polished genome assembly (FASTA) | Prokka annotation | Annotated genome (GFF, GBK, FAA, FNA); gene lists & functional summaries |
+| **Synteny Comparison** | Annotated genome (FASTA + GFF); reference genome(s) (FASTA + GFF) | Whole‑genome alignment (BLASTN or MUMmer); synteny visualisation (ACT) | Synteny alignment files; ACT visualisation plots (PNG/SVG) |
+| **Reads Preprocessing (QC + Trimming)** | Raw RNA‑seq FASTQ (BHI + serum conditions) | FastQC quality check; Trimmomatic trimming | Cleaned RNA‑seq FASTQ |
+| **RNA‑seq Alignment** | Cleaned RNA‑seq FASTQ; annotated genome (FASTA/GFF) | Alignment with HISAT2 or BWA; sorting/indexing with samtools | BAM alignment files; alignment statistics |
+| **Differential Expression (Serum vs BHI)** | Count matrix (CSV/TSV); sample metadata | DESeq2 normalisation + statistical testing; visualisation (R/ggplot2) | DE tables; volcano plots; heatmaps; pathway enrichment results |
+
+---
+

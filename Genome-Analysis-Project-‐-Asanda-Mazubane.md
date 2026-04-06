@@ -198,7 +198,7 @@ This project includes (mandatory):
 </details>
 
 ---
-<img width="3334" height="2828" alt="Genome analysis drawio (2)" src="https://github.com/user-attachments/assets/5cc2f196-d694-4ad9-a2d9-7e2e8733a67f" / style="max-width:100%;">
+<img src="https://github.com/user-attachments/assets/5cc2f196-d694-4ad9-a2d9-7e2e8733a67f" style="max-width:100%;">
 
 
 

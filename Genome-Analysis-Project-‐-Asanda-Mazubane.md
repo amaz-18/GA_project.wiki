@@ -15,7 +15,7 @@ The project plan summarises the outlines of the project (aim, data and sample ty
 ### My specific research questions:
 - Which genes are differentially expressed when *E.faecium E745* is grown in human serum vs BHI (rich medium)?
 - Does serum exposure induce genes associated with host adaptation or immune evasion?
-- (Grade 4/5 extra: Assembly evaluation(BUSCO) & Annotation (eggNOGmapper)
+- (Grade 4/5 extra: Assembly evaluation(BUSCO) & Annotation (eggNOGmapper))
 
 ---
 
@@ -37,7 +37,7 @@ This project includes (mandatory):
 
 | Step | Description | Software | Notes |
 |------|-------------|----------|-------|
-| 1 | Download PacBio reads  |  | (ENA PRJEB19025) |
+| 1 | Download PacBio reads  |  | ENA PRJEB19025 |
 | 2 | Reads quality control | FastQC |  |
 | 2 | Reads trimming/pre-processing | Trimmomatics |  |
 | 3 | Long‑read assembly | Canu | Paper used Celera |

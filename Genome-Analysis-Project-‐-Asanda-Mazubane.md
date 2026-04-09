@@ -37,11 +37,11 @@ This project includes (mandatory):
 
 | Step | Description | Software | Notes |
 |------|-------------|----------|-------|
-| 1 | Download PacBio reads (ENA PRJEB19025) | — | Required for assembly |
+| 1 | Download PacBio reads (ENA PRJEB19025) |  | Required for assembly |
 | 2 | Long‑read assembly | Canu | Paper used Celera |
 | 3 | Hybrid gap closing | SPAdes | Paper used SPAdes |
 | 4 | Assembly polishing | BWA, samtools, bcftools | Align Illumina reads to correct errors |
-| 5 | Generate final assembly | — | Produces chromosome + plasmids |
+| 5 | Generate final assembly |  | Produces chromosome + plasmids |
 
 **Input**
 - PacBio long‑read (*fastq* - *E. faecium* E745 genomic DNA)
@@ -122,14 +122,14 @@ This project includes (mandatory):
 
 | Step | Description | Software |
 |------|-------------|----------|
-| 1 | Download Illumina RNA‑seq paired-end reads  | — |
+| 1 | Download Illumina RNA‑seq paired-end reads  |  |
 | 2 | Quality control | FastQC |
 | 3 | Reads preprocessing/Trimming | Trimmomatic |
 | 4 | Alignment to *my assembled genome* | BWA |
 | 5 | Read counting | HTSeq |
 | 6 | Differential expression | DESeq2 (R) |
 | 7 | Visualisation | R, ggplot2 etc. |
-| 8 | Interpretation and comparison with paper | — |
+| 8 | Interpretation and comparison with paper |  |
 
 ### *Reads Preprocessing:*
 

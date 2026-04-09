@@ -6,7 +6,7 @@ The project plan summarises the outlines of the project (aim, data and sample ty
 
 ---
 
-### Overall aims of this project are to:
+### Overall aims of this project:
 - gain experience using common bioinformatics tools and methods for sequence analysis
 - develop own workflow and learn to build and manage a clear and updated Github repository
 - learn to answer important biological question through the interpretation of our analyses

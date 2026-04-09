@@ -33,7 +33,7 @@ This project includes (mandatory):
 
 ---
 
-## **A. Genome Assembly Workflow**
+## **A. Genome Assembly**
 
 | Step | Description | Software | Notes |
 |------|-------------|----------|-------|

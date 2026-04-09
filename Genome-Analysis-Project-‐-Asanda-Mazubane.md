@@ -15,7 +15,7 @@ The project plan summarises the outlines of the project (aim, data and sample ty
 ### My specific research questions:
 - Which genes are differentially expressed when *E.faecium E745* is grown in human serum vs BHI (rich medium)?
 - Does serum exposure induce genes associated with host adaptation or immune evasion?
-- (Which annotated pathways are activated in serum, and how do they relate to known virulence or stress‑response mechanisms?)
+- (Grade 4/5 extra: Assembly evaluation(BUSCO) & Annotation (eggNOGmapper)
 
 ---
 
@@ -37,20 +37,24 @@ This project includes (mandatory):
 
 | Step | Description | Software | Notes |
 |------|-------------|----------|-------|
-| 1 | Download PacBio reads (ENA PRJEB19025) |  | Required for assembly |
-| 2 | Long‑read assembly | Canu | Paper used Celera |
-| 3 | Hybrid gap closing | SPAdes | Paper used SPAdes |
-| 4 | Assembly polishing | BWA, samtools, bcftools | Align Illumina reads to correct errors |
-| 5 | Generate final assembly |  | Produces chromosome + plasmids |
+| 1 | Download PacBio reads  |  | (ENA PRJEB19025) |
+| 2 | Reads quality control | FastQC |  |
+| 2 | Reads trimming/pre-processing | Trimmomatics |  |
+| 3 | Long‑read assembly | Canu | Paper used Celera |
+| 4 | Hybrid gap closing | SPAdes | Paper used SPAdes |
+| 5 | Assembly polishing | BWA, samtools, bcftools | Align with trimmed Illumina reads to correct errors |
+| 6 | Generate final assembly |  | Produces chromosome + plasmids |
 
 **Input**
 - PacBio long‑read (*fastq* - *E. faecium* E745 genomic DNA)
 - Illumina short‑read (*fastq* - for polishing)
 
 **Process**
+- Reads quality control using **FastQC**
+- Preproccessing/trimming using *Trimmomatics**
 - Long‑read assembly using **Canu**
 - Hybrid gap closing with **SPAdes**
-- Polishing with **BWA**, **samtools**, **bcftools**
+- Polishing with **BWA**, **bcftools**
 
 **Output**
 - Final assembled genome (*fasta*) containing chromosome and plasmids
@@ -70,13 +74,17 @@ This project includes (mandatory):
 
 **Process**
 - Quality assessment with **QUAST**
-- Coverage estimation using **samtools**
+- (extra for grade 4/5) Gene percentage% with **BUSCO** 
+- Coverage estimation using **bcftools**
 - Error inspection using **bcftools**
+- Synteny visualisation via MUMmerplot
 
 **Output**
-- Quality metrics report (*html*, *tsv*)
-- Coverage depth statistics (*txt*, *bam*)
+- Quality metrics report (*html*)
+- (extra for grade 4/5) Gene percentage%/Report (*txt*)
+- Coverage depth statistics (*bam*)
 - Variant calls (*vcf*)
+- Plot (*png*)
 ---
 
 ## **C. Structural & Functional Annotation**
@@ -84,17 +92,23 @@ This project includes (mandatory):
 | Step | Description | Software |
 |------|-------------|----------|
 | 1 | Predict genes, CDS, RNAs | Prokka |
-| 2 | Generate GFF files | Prokka | Used for RNA‑seq alignment and synteny |
+| 2 | Functional Annotation | Prokka |
+| 3 | Generate GFF files | Prokka | Used for RNA‑seq, and synteny |
+| 4 | (extra) Annotation refinement | EggNOGmapper | KEGG etc. |
 
 **Input**
 - Polished genome assembly (*fasta*)
+- (extra) Protein sequence files (*faa*)
 
 **Process**
 - Gene prediction and functional annotation using **Prokka**
+- (extra) Annotation refinement via **EggNOGmapper**
 
 **Output**
-- Annotated genome files (*gff*)
+- Annotated genome files (*gff*, **gtf*)
+- Protein sequence files (*faa*)
 - Functional gene lists and summary tables (*txt*, *tsv/csv*)
+- (extra) Refinement files
 ---
 
 ## **D. Synteny Comparison**
@@ -107,18 +121,18 @@ This project includes (mandatory):
 
 **Input**
 - Annotated genome (*fasta*, *gff*)
-- Reference genome(s) of related *E. faecium* strains (*fasta*, *gff*)
+- Reference genome(s) of related *E. faecium* strains (*gbk*)
 
 **Process**
 - Whole‑genome alignment using **BLASTN**
-- Synteny visualisation using **ACT**
+- Synteny visualisation via **ACT**
 
 **Output**
 - Synteny alignment files (*act project files*)
 - Synteny plots (*png*)
 ---
 
-## **E. RNA‑seq Differential Expression Workflow**
+## **E. RNA‑seq Differential Expression**
 
 | Step | Description | Software |
 |------|-------------|----------|
@@ -150,17 +164,18 @@ This project includes (mandatory):
 - Annotated genome (*fasta*, *gff*)
 
 **Process**
+- Build index
 - Alignment using **BWA**
-- Sorting and indexing with **samtools**
+- Convert to sorted bam  with **bcftools**
 
 **Output**
-- Aligned reads (*bam*)
+- Aligned sorted reads (*bam*)
 - Alignment statistics (*txt*)
 
 ### *RNA‑seq Read Counting (HTSeq, paired‑end reads):*
 
 **Input**
-- Aligned RNA‑seq reads (*bam*)  
+- Sorted RNA‑seq reads (*bam*)  
 - Genome annotation (*gff*)
 
 **Process**
@@ -177,12 +192,12 @@ This project includes (mandatory):
 
 **Process**
 - Normalisation and statistical testing using **DESeq2**
-- Visualisation using **R**(*ggplot2*)
+- Visualisation using **R**(*ggplot2 etc.*)
 
 **Output**
 - Differential expression tables (*csv*)
-- Volcano plots and heatmaps (*png*)
-- Pathway enrichment results (*tsv/csv*, *png*)
+- Cluster, heatmaps (*png*) (maybe volcano plots)
+- (extra - pathway enrichment results (*tsv/csv*, *png*)
 
 </details>
 

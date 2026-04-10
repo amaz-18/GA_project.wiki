@@ -352,7 +352,8 @@ genome_analyses/
 │   ├── 4_annotatiom.sh
 │   ├── 5_synteny_comparison.sh
 │   ├── 6_rnaseq_analysis.sh
-│   └── 7_deseq2_results.R          
+│   └── 7_deseq2_results.R 
+├── logs/         
 └── README.md        
 
 

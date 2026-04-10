@@ -348,8 +348,4 @@ genome_analyses/
 │   └── 7_deseq2_results.R          
 └── README.md        
 
-</details>
-
----
-
 

@@ -65,8 +65,10 @@ This project includes (mandatory):
 | Step | Description | Software |
 |------|-------------|----------|
 | 1 | Assembly quality metrics | QUAST |
-| 2 | Coverage estimation | samtools |
-| 3 | Error inspection | samtools, bcftools |
+| 2 | (extra) Gene percentage%| BUSCO|
+| 2 | Coverage estimation | bcftools|
+| 3 | Error inspection | bcftools |
+| 5 | Synteny quality control | MUMmerplots |
 
 **Input**
 - Assembled genome (*fasta*)
@@ -77,14 +79,14 @@ This project includes (mandatory):
 - (extra for grade 4/5) Gene percentage% with **BUSCO** 
 - Coverage estimation using **bcftools**
 - Error inspection using **bcftools**
-- Synteny visualisation via MUMmerplot
+- Synteny quality control via MUMmerplot
 
 **Output**
 - Quality metrics report (*html*)
 - (extra for grade 4/5) Gene percentage%/Report (*txt*)
 - Coverage depth statistics (*bam*)
 - Variant calls (*vcf*)
-- Plot (*png*)
+- QC Plot (*png*)
 ---
 
 ## **C. Structural & Functional Annotation**
@@ -98,11 +100,11 @@ This project includes (mandatory):
 
 **Input**
 - Polished genome assembly (*fasta*)
-- (extra) Protein sequence files (*faa*)
+- (extra for grade 4/5) Protein sequence files (*faa*)
 
 **Process**
 - Gene prediction and functional annotation using **Prokka**
-- (extra) Annotation refinement via **EggNOGmapper**
+- (extra for grade 4/5) Annotation refinement via **EggNOGmapper**
 
 **Output**
 - Annotated genome files (*gff*, **gtf*)

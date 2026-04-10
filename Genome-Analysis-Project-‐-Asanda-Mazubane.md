@@ -99,7 +99,7 @@ This project includes (mandatory):
 | 4 | (extra) Annotation refinement | EggNOGmapper | KEGG etc. |
 
 **Input**
-- Polished genome assembly (*fasta*)
+- Polished assembled genome(*fasta*)
 - (extra for grade 4/5) Protein sequence files (*faa*)
 
 **Process**

@@ -204,6 +204,7 @@ This project includes (mandatory):
 
 <details>
   <summary><h2>Workflow Diagram</h2></summary>
+
 *diagram created via draw.io*
 
 <img src="https://github.com/user-attachments/assets/48ebc830-7cf7-4321-a45b-a572c53ac852" style="max-width:100%;">

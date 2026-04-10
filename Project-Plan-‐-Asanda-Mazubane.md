@@ -1,5 +1,4 @@
-# Project Plan  
-_Re-analyse real sequencing data from:_
+ _Re-analyse real sequencing data from:_
 **“RNA‑seq and Tn‑seq reveal fitness determinants of vancomycin‑resistant Enterococcus faecium during growth in human serum” -Zhang et al., 2017**
 
 The project plan summarises the outlines of the project (aim, data and sample type(s), analyses and softwares, timeline, and data management plan.

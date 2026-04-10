@@ -42,7 +42,7 @@ This project includes (mandatory):
 | 2 | Reads trimming/pre-processing | Trimmomatics |  |
 | 3 | Long‑read assembly | Canu | Paper used Celera |
 | 4 | Hybrid gap closing | SPAdes | Paper used SPAdes |
-| 5 | Assembly polishing | BWA, samtools, bcftools | Align with trimmed Illumina reads to correct errors |
+| 5 | Assembly polishing | BWA, bcftools | Align with trimmed Illumina reads to correct errors |
 | 6 | Generate final assembly |  | Produces chromosome + plasmids |
 
 **Input**

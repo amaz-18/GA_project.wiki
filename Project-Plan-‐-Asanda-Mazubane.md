@@ -203,7 +203,7 @@ This project includes (mandatory):
 ---
 
 <details>
-  <summary><h2>Workflow diagram</h2></summary>
+  <summary><h2>Workflow Diagram</h2></summary>
 
 <img src="https://github.com/user-attachments/assets/48ebc830-7cf7-4321-a45b-a572c53ac852" style="max-width:100%;">
 
@@ -261,7 +261,7 @@ Here you can find my most recent [estimated time plan](https://docs.google.com/s
 ---
 
 <details>
-  <summary><h2>Data management</h2></summary>
+  <summary><h2>Data Management Plan</h2></summary>
 
 ```text
 genome_analyses/

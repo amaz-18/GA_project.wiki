@@ -264,6 +264,90 @@ Here you can find my most recent [estimated time plan](https://docs.google.com/s
 <details>
   <summary><h2>Data management</h2></summary>
 
+```text
+genome_analyses/
+├──data/
+│	├── raw_dna/
+│  │	 ├── illumina_short_1.fastq.gz   
+│  │	 ├── illumina_short_2.fastq.gz   
+│  │	 └── pacbio_long.fastq.gz      
+│	├── raw_rna/
+│  │	 ├── ERR_control_1F.fastq.gz    
+│  │	 ├── ERR_control_1R.fastq.gz
+│  │	 ├── ERR_control_2F.fastq.gz    
+│  │	 ├── ERR_control_2R.fastq.gz
+│  │	 ├── ERR_control_3F.fastq.gz    
+│  │	 ├── ERR_control_3R.fastq.gz
+│  │	 ├── ERR_serum_1F.fastq.gz    
+│  │	 ├── ERR_serum_1R.fastq.gz
+│  │	 ├── ERR_serum_2F.fastq.gz    
+│  │	 ├── ERR_serum_2R.fastq.gz
+│  │	 ├── ERR_serum_3F.fastq.gz   
+│  │	 └── ERR_serum_3R.fastq.gz
+│	├── reference_NCBI/
+│  │	 ├── reference_genome.fasta         
+│  │	 ├── reference_coord.gff           
+│  │	 └── reference_full.gbk            
+│	└── metadata/
+│   	 └── samples.csv                   
+├── 01_preprocessing/
+│   ├── dna_trimmed/
+│   │   ├── trim_illumina_short_1.fastq.gz   
+│   │   └── trim_illumina_short_2.fastq.gz
+│   └── rna_trimmed/
+│       ├── trim_ERR_control_1F.fastq.gz  
+│       └── ... [rest of trimmed RNA samples]
+├── 02_assembly/
+│   ├── canu_output/   
+│       └── contigs.fasta                
+│   └── assembled_genome.fasta
+├── 03_evaluation/
+│   ├── quast/
+│   │   └── report.html                
+│   ├── extra_busco/
+│   │   └── busco_summary.txt          
+│   ├── mapping/
+│   │   └── dna_to_assembly.bam             
+│   └── synteny_qc/
+│       └── qc_mummerplot.png        
+├── 04_annotation/
+│   ├── prokka/
+│   │   ├── annotated_genome_coord.gff              
+│   │   ├── annotated_genome.gbk               
+│   │   ├── gene_summary.txt               
+│   │   └── annotated_genome_seq.faa              
+│   └── extra_eggnog/
+│       └── annotated_genome.emapper.annotations 
+├── 05_synteny/
+│   ├── blast/
+│   │   └── comparison.txt             
+│   └── act_plots/
+│       └── synteny_plot.png           
+├── 06_rnaseq/
+│   ├── mapping/
+│   │   ├── control_1.bam
+│   │   ├── control_2.bam
+│   │   ├── control_3.bam              
+│   │   ├── serum_1.bam
+│   │   ├── serum_2.bam
+│   │   └── serum_3.bam
+│   ├── counts/
+│   │   └── raw_counts_matrix.txt     
+│   └── deseq2_results/
+│       ├── volcano_plot.png           
+│       ├── condition_heatmap.png               
+│       └── DE_genes_list.csv         
+├── code/
+│   ├── 0_data_sample_sorting.sh
+│   ├── 1_preprocessing.sh                 
+│   ├── 2_genome_assembly.sh
+│   ├── 3_assembly_evaluation.sh
+│   ├── 4_annotatiom.sh
+│   ├── 5_synteny_comparison.sh
+│   ├── 6_rnaseq_analysis.sh
+│   └── 7_deseq2_results.R          
+└── README.md        
+
 </details>
 
 ---

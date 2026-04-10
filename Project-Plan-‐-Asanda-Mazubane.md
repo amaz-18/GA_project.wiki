@@ -216,44 +216,56 @@ This project includes (mandatory):
 
 Here you can find my most recent [estimated time plan](https://docs.google.com/spreadsheets/d/1ZFtapo8rcNxomUI5GpQaFqv1WynFw8HE1l1pyOInYoQ/edit?gid=2110581557#gid=2110581557)
 
-| Work                               | Process                                   | Day   | Data                                      | Tool/Software          | Dedicated working time (hrs) | Estimated time (mins/hrs)      | Status |
-|------------------------------------|--------------------------------------------|-------|-------------------------------------------|-------------------------|-------------------------------|----------------------------------|--------|
-| Project Planning                   | Plan, mindmap, download necessary files    | 10/4  |                                           |                         | 6                             | 6 hrs                            |        |
-| **A. Genome assembly**             |                                            |       |                                           |                         |                               |                                  |        |
-|                                    | Reads quality control                      | 15/4  | 1× PacBio long reads, 2× Illumina reads  | FastQC                 | 4                             | ~20 mins + 20 mins for errors    |        |
-|                                    | Trimming/preprocessing                     | 15/4  | 2× Illumina fastq                         | Trimmomatic            | 4                             | ~50 mins ×2 = ~2 hrs incl. errors|        |
-|                                    | Long‑read assembly                         | 16/4  | 1× PacBio fastq                           | Canu                   | 4                             | ~3 hrs incl. errors              |        |
-|                                    | Gap closing                                | 16/4  | Trimmed Illumina + PacBio                 | SPAdes                 | 4                             | ~2.5 hrs incl. errors            |        |
-|                                    | Hybrid polishing                           | 16/4  | Trimmed Illumina + assembly               | BWA, bcftools          | 4                             |                                  |        |
-|                                    | Update GitWiki                             |       |                                           |                         |                               |                                  |        |
-| **B. Assembly evaluation**         | Assembly quality metrics                   |       | Assembled fasta                           | QUAST                  |                               | ~15 mins                         |        |
-|                                    | (extra) Gene percentage %                  |       | Assembled fasta                           | BUSCO                  |                               | ~2 hrs                           |        |
-|                                    | Coverage estimation                        |       | BAM file (from BWA)                       | bcftools               |                               | ~45 mins                         |        |
-|                                    | Error inspection                           |       | BAM file (from BWA)                       | bcftools               |                               | ~45 mins                         |        |
-|                                    | Synteny QC plot                            |       | Fasta + Reference genome                  | MUMmerplot             |                               | ~10 mins                         |        |
-|                                    | Update GitWiki                             |       |                                           |                         |                               | ~2–3 hrs                         |        |
-| **C. Structural & Functional Annotation** | Predict genes, CDS, RNAs              |       | Polished fasta                            | Prokka                 |                               | ~5–10 mins                       |        |
-|                                    | Functional annotation                      |       | Polished fasta                            | Prokka                 |                               | ~5–10 mins                       |        |
-|                                    | Generate GFF files                         |       | Prokka output                             | Prokka                 |                               | ~5–10 mins                       |        |
-|                                    | (extra) Annotation refinement              |       | Prokka .faa                               | eggNOGmapper           |                               | ~15 hrs (overnight)              |        |
-|                                    | Update GitWiki                             |       |                                           |                         |                               |                                  |        |
-| **D. Synteny Comparison**          | Identify closely related genome            |       | NCBI accession                            | GenBank                |                               | ~10 mins                         |        |
-|                                    | Pairwise alignment                         |       | 2× fasta files                            | BLASTn                 |                               | ~2 hrs                           |        |
-|                                    | Synteny visualisation                      |       | GBK + comparison                          | ACT                    |                               | ~5 mins                          |        |
-|                                    | Update GitWiki                             |       |                                           |                         |                               | ~2–3 hrs                         |        |
-| **E. RNA‑seq Analysis**            | Prep Illumina RNA‑seq paired-end reads     |       |                                           |                         |                               |                                  |        |
-|                                    | Reads quality control                      |       | 12× raw fastq                             | FastQC                 |                               | ~2–3 hrs                         |        |
-|                                    | Trimming/preprocessing                     |       | 12× raw fastq                             | Trimmomatic            |                               | ~8 hrs (overnight)               |        |
-|                                    | Indexing                                   |       | Assembled fasta                           | BWA                    |                               | ~15 mins                         |        |
-|                                    | Alignment                                  |       | 12× trimmed fastq                         | BWA                    |                               | ~8 hrs (overnight)               |        |
-|                                    | Read counting                              |       | BAM + GFF (Prokka)                        | HTSeq                  |                               | ~8 hrs (overnight)               |        |
-|                                    | Differential expression                    |       | Count matrix                              | DESeq2 (R)             |                               | ~2 hrs                           |        |
-|                                    | Visualisation                              |       | Expression results                        | R, ggplot2             |                               | ~2 hrs                           |        |
-|                                    | Interpretations                            |       | Results + article                         |                         |                               | ~4 hrs                           |        |
-|                                    | Update GitWiki                             |       |                                           |                         |                               |                                  |        |
-| Wiki & Presentation                | GitHub wiki                                |       |                                           |                         |                               | ~4 hrs                           |        |
-|                                    | Presentation prep                          |       |                                           |                         |                               | ~4 hrs                           |        |
-|                                    |                                            |       |                                           |                         | **TOTAL HRS:**                | **80 hrs**                       |        |
+<html>
+<body>
+<!--StartFragment--><google-sheets-html-origin><style type="text/css"><!--td {border: 1px solid #cccccc;}br {mso-data-placement:same-cell;}--></style>
+Work | Process | Day | Data | Tool/Software | Dedicated working time (hrs) | Estimated time (mins/hrs)
+-- | -- | -- | -- | -- | -- | --
+Project Planning | Plan, mindmap, download necessary files/data | 10/4 |   |   | 12 | 12
+A. Genome assembly | Reads quality control | 15/4 | 1x Pacbio long reads, 2x Illunima short-reads | FastQC | 4 | ~20mins + 20mins for errors
+  | Trimming/preprocessing | 15/4 | 2x Illunima fastq | Trimmomatic | 4 | ~50min x2 = 2hours incl.errors
+  | Long read assembly | 16/4 | 1x Pacbio fastq | Canu | 4 | ~3hrs incl.errors
+  | Gap closing | 16/4 | Trimmed Illumina+PacBio | Spades | 4 | ~2.5hrs incl.errors
+  | Hybrid polishing | 16/4 | Trimmed illumina+assembly | BWA, bcftool | 4 |  
+  | Update GitWiki |   |   |   |   | ~4hrs
+  |   |   |   |   |   |  
+B. Assembly evaluation | Assembly quality metrics | 21/4 | Assembled fasta | QUAST | 4 | ~15min
+  | (extra) Gene percentage% | 21/4 | Assembled fasta | BUSCO | 4 | ~2hrs
+  | Coverage estimation | 22/4 | BAM file (from BWA) | bcftools | 4 | ~45mins
+  | Error inspection | 22/4 | BAM file (from BWA) | bcftools | 4 | ~45mins
+  | Synteny QC plot | 22/4 | Fasta+ReferenceGenome | MUMmerplot | 4 | ~10mins
+  | Update GitWiki |   |   |   |   | ~2-3hrs
+  |   |   |   |   |   |  
+C. Structural & Functional Annotation | Predict genes, CDS, RNAs | 24/4 | Polished fasta | Prokka | 3 | ~5-10min
+  | Functional Annotation | 24/4 | Polished fasta | Prokka | 3 | ~5-10min
+  | Generate GFF files | 24/4 | Prokka output | Prokka | 3 | ~5-10min
+  | (extra) Annotation refinement | 25/4 | Prokka faa | eggNOGmapper | 24 | ~15hrs (overnight)
+  | Update GitWiki |   |   |   |   |  
+  |   |   |   |   |   |  
+D. Synteny Comparison | Identify closely related genome | 24-26/4 | NCBI accession | Genbank | 2 | ~10mins
+  | Pairwise alignment | 24-26/4 | 2x fasta files | Blastn | 2 | ~2hrs
+  | Synteny visualisation | 24-26/4 | (fasta+GFF) and Comparison | ACT | 2 | ~5mins
+  | Update GitWiki |   |   |   |   | ~2-3hrs
+  |   |   |   |   |   |  
+E. RNA‑seq Analysis | Prep Illumina RNA‑seq paired-end reads | 26/4 |   |   |   |  
+  | Reads quality control | 27/4 | 12x raw fastq | FastQC | 4 | ~2-3hrs
+  | Trimming/preprocessing | 28/4 | 12x raw fastq | Trimmomatic | 24 | ~8hrs (overnight)
+  | Indexing | 28/4 | Assembled fasta | BWA | 4 | ~15mins
+  | Alignment | 5/5 | 12x trimmed fastq | BWA | 24 | ~8hrs (overnight)
+  | Read counting | 5/5 | BAM+GFF(Prokka) | HTseq | 24 | ~8hrs (overnight)
+  | Differential expression | 8/5 | Count matrix | DESeq2 (R) | 4 | ~2hrs
+  | Visualisation | 8/5 | Expression results | R, ggplot2 etc. | 4 | ~2hrs
+  | Interpretations | 9-10/5 | Results and article |   | 4 | ~4hrs
+  | Update GitWiki | 11/5 |   |   |   | ~6
+  |   |   |   |   |   |  
+Wiki & Presentation | Github wiki | 12-16 |   |   |   | ~6hrs
+  | Presentation prep |   |   |   |   | ~4hrs
+  |   |   |   |   |   |  
+  |   |   |   |   | TOTAL HRS: | 86hrs
+
+<!--EndFragment-->
+</body>
+</html>
 
 
 </details>

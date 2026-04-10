@@ -217,11 +217,20 @@ This project includes (mandatory):
 ---
 
 <details>
-  <summary><h2>Timeline & Checkpoints</h2></summary>
+  <summary><h2>Timeplan & Checkpoints</h2></summary>
+
+Here you can find my eastimated timeplan [Time plan Excel](https://docs.google.com/spreadsheets/d/1ZFtapo8rcNxomUI5GpQaFqv1WynFw8HE1l1pyOInYoQ/edit?gid=2110581557#gid=2110581557)
+
 
 </details>
 
 ---
 
+<details>
+  <summary><h2>Data management</h2></summary>
+
+</details>
+
+---
 
 

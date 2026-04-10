@@ -154,7 +154,7 @@ This project includes (mandatory):
 
 **Process**
 - Quality control with **FastQC**
-- Adapter and quality trimming using **Trimmomatic**
+- Preprocessing/trimming using **Trimmomatic**
 
 **Output**
 - Cleaned RNA‑seq reads (*fastq*)

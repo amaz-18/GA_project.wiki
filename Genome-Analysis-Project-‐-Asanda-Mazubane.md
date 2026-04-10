@@ -100,17 +100,15 @@ This project includes (mandatory):
 
 **Input**
 - Polished assembled genome(*fasta*)
-- (extra for grade 4/5) Protein sequence files (*faa*)
 
 **Process**
 - Gene prediction and functional annotation using **Prokka**
 - (extra for grade 4/5) Annotation refinement via **EggNOGmapper**
 
 **Output**
-- Annotated genome files (*gff*, **gtf*)
-- Protein sequence files (*faa*)
+- Annotated genome files (*gff*, **gtf*, *gbk*)
+- (extra for grade 4/5) Protein sequence files (*faa*)
 - Functional gene lists and summary tables (*txt*, *tsv/csv*)
-- (extra) Refinement files
 ---
 
 ## **D. Synteny Comparison**

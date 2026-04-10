@@ -219,7 +219,7 @@ This project includes (mandatory):
 <details>
   <summary><h2>Timeplan & Checkpoints</h2></summary>
 
-Here you can find my [estimated time plan] in google sheets (https://docs.google.com/spreadsheets/d/1ZFtapo8rcNxomUI5GpQaFqv1WynFw8HE1l1pyOInYoQ/edit?gid=2110581557#gid=2110581557)
+Here you can find my [estimated time plan] (https://docs.google.com/spreadsheets/d/1ZFtapo8rcNxomUI5GpQaFqv1WynFw8HE1l1pyOInYoQ/edit?gid=2110581557#gid=2110581557)
 
 
 </details>

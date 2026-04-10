@@ -297,9 +297,8 @@ genome_analyses/
 │       ├── trim_ERR_control_1F.fastq.gz  
 │       └── ... [rest of trimmed RNA samples]
 ├── 02_assembly/
-│   ├── canu_output/   
-│       └── contigs.fasta                
-│   └── assembled_genome.fasta
+│   ├── canu_output_contigs/                   
+│   └── final_assembled_genome.fasta
 ├── 03_evaluation/
 │   ├── quast/
 │   │   └── report.html                

@@ -40,7 +40,7 @@ This project includes (mandatory):
 |------|-------------|----------|-------|
 | 1 | Download PacBio reads  |  | ENA PRJEB19025 |
 | 2 | Reads quality control | FastQC |  |
-| 2 | Reads trimming/pre-processing | Trimmomatics |  |
+| 2 | Reads trimming/pre-processing | Trimmomatics | Already trimmed |
 | 3 | Long‑read assembly | Canu | Paper used Celera |
 | 4 | Hybrid gap closing | SPAdes | Paper used SPAdes |
 | 5 | Assembly polishing | BWA, bcftools | Align with trimmed Illumina reads to correct errors |
@@ -52,7 +52,6 @@ This project includes (mandatory):
 
 **Process**
 - Reads quality control using **FastQC**
-- Preproccessing/trimming using *Trimmomatics**
 - Long‑read assembly using **Canu**
 - Hybrid gap closing with **SPAdes**
 - Polishing with **BWA**, **bcftools**

@@ -38,7 +38,7 @@ Based on this, gap-closing (Spades) is not really needed because it will only ma
 
 ---
 
-## Mapping and polishing:
+## Polishing:
 Polishing corrects sequencing errors in long‑read assemblies, improving gene prediction accuracy and reducing false SNPs in downstream analyses.
 
 ### Results:
@@ -73,25 +73,25 @@ Polishing produced 11 contigs and while main chromosomal contig increased by ~80
 ## QUAST report:
 ### Results:
 
-| Metric                  | Polished Assembly |
-|-------------------------|-------------------|
-| # contigs               | 10                |
-| Total length (bp)       | 3,155,926         |
-| Largest contig (bp)     | 2,775,216         |
-| N50 (bp)                | 2,775,216         |
-| N90 (bp)                | 218,577           |
-| GC (%)                  | 37.79             |
-| L50                     | 1                 |
-| L90                     | 2                 |
-| Ns per 100 kbp          | 6.02              |
+| Metric                  | Unpolished Assembly | Polished Assembly |
+|-------------------------|---------------------|-------------------|
+| # contigs               | 10                  | 10                |
+| Total length (bp)       | 3,155,800           | 3,155,926         |
+| Largest contig (bp)     | 2,775,136           | 2,775,216         |
+| N50 (bp)                | 2,775,136           | 2,775,216         |
+| N90 (bp)                | 218,569             | 218,577           |
+| GC (%)                  | 37.79               | 37.79             |
+| L50                     | 1                   | 1                 |
+| L90                     | 2                   | 2                 |
+| Ns per 100 kbp          | 0.00                | 6.02              |
 
 ---
 
-The quats report confirms; 10 contigs with a total length of 3.16 Mb. Contiguity was high, with an N50 of 2.78 Mb and an L50 of 1, indicating that most of the genome is captured in a single large contig. The GC content (37.79%) and low ambiguity level (6.02 Ns per 100 kbp) suggests that the assembly was fairly accurate after polishing.
+The quast report confirms; 10 contigs with a total length of 3.16 Mb. Contiguity was high, with an N50 of 2.78 Mb and an L50 of 1, indicating that most of the genome is captured in a single large contig. The GC content (37.79%) but after polishing, the assembly contained a small number of ambiguous bases (6.02 Ns per 100 kbp), which reflects positions where short‑read evidence was insufficient for confident base calling. Despite this minor increase in Ns, polishing improved overall base‑level accuracy, resulting in a cleaner and more reliable final assembly.
 
 ---
 
-## BUSCO - extra analysis (Grade 4/5)):
+## Polished BUSCO - extra analysis (Grade 4/5)):
 ### Questions & Results:
 
 _1. Which BUSCO dataset did you use in your analysis and why?_

@@ -66,19 +66,20 @@ This project includes (mandatory):
 |------|-------------|----------|
 | 1 | Assembly quality metrics | QUAST |
 | 2 | (extra) Gene percentage%| BUSCO|
-| 2 | Coverage estimation | bcftools|
-| 3 | Error inspection | bcftools |
+| 2 | Coverage estimation | samtools, bcftools|
+| 3 | Error inspection | samtools, bcftools |
 | 5 | Synteny quality control | MUMmerplots |
 
 **Input**
 - Assembled genome (*fasta*)
 - Illumina reads (*fastq*)
+- Illumina reads after mapping (*bam*, *bam.bai*)
 
 **Process**
 - Quality assessment with **QUAST**
 - (extra for grade 4/5) Gene percentage% with **BUSCO** 
-- Coverage estimation using **bcftools**
-- Error inspection using **bcftools**
+- Coverage estimation using **bcftools and samtools**
+- Error inspection using **bcftools and samtools**
 - Synteny quality control via MUMmerplot
 
 **Output**

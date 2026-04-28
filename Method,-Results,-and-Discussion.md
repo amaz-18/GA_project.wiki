@@ -158,6 +158,29 @@ The final VCF contained only **10** variants across the entire genome, indicatin
 Synteny was assessed by aligning the polished E745 assembly against a closely related complete E. faecium reference genome (strain SRR24, RefSeq [GCF_009734005.1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009734005.1/))
 
 ### Results:
+<img width="400" height="400" alt="synteny" src="https://github.com/user-attachments/assets/2091add0-44a1-415b-b795-87f21159a19e" />
+---
+
+# C. Annotation
+---
+
+## Structural + Functional Annotation:
+### Results:
+
+Summary:
+| Feature Type                     | Count | Notes |
+|----------------------------------|-------|-------|
+| Total genome size                | 3,155,926 bp | 10 contigs |
+| Total annotated features         | 3164  | CDS + RNA features with locus tags |
+| Protein‑coding genes (CDS)       | 3078  | From Prodigal |
+| Functionally annotated CDS       | ~1779 | After IS/AMR/swissprot/HAMAP searches |
+| Hypothetical proteins            | 1299  | Remaining proteins |
+| Unique gene names                | 1183  |  |
+| tRNA genes                       | 86    |  |
+| rRNA genes                       | 0     | rRNA prediction skipped |
+| Possible pseudogenes             | Many  | Multiple IS elements & transporters flagged |
+| Duplicate gene names fixed       | 192   |  |
+
 
 
 

@@ -56,7 +56,15 @@ Expression analyses
 ## Assembly Evaluation (BUSCO and Mummerplot) - extra analysis
 ---
 ### Questions & Results:
-
+```text
+	C:98.4%[S:96.8%,D:1.6%],F:1.6%,M:0.0%,n:124	   
+	122	Complete BUSCOs (C)			   
+	120	Complete and single-copy BUSCOs (S)	   
+	2	Complete and duplicated BUSCOs (D)	   
+	2	Fragmented BUSCOs (F)			   
+	0	Missing BUSCOs (M)			   
+	124	Total BUSCO groups searched
+```
 1.     Which BUSCO dataset did you use in your analysis and why?
 
 I used the bacteria_odb10 BUSCO dataset because it contains universal single‑copy orthologs specific to bacteria and is the recommended lineage dataset for assessing completeness of bacterial genome assemblies.

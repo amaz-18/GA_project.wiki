@@ -113,47 +113,6 @@ _5. What type of rearrangements can you see in your synteny plot?_
 
 ---
 
-## Coverage estimation:
-### Results:
-
-| Metric                     | Value      |
-|---------------------------|------------|
-| Mean depth                | 91.50×     |
-| Median depth              | 86×        |
-| Genome covered ≥1×        | 99.94%     |
-| Genome covered ≥10×       | 99.85%     |
-
-Illumina read coverage across the polished assembly was highly uniform and above the threshold. With a mean depth of coverage of *91.5×* and a median depth of *86×*, it means that  the coverage was evenly distributed across the genome.
-
-Coverage breadth of *99.94%* is great as it tells us that the genome was covered by at least 1×, and *99.85%* was covered by ≥10×. This tells us that nearly the entire assembly is strongly supported by Illumina reads. So, the accuracy of the polished genome sequence is supported with high confidence
-
----
-
-## Error inspection:
-To evaluate the accuracy of the polished genome, Illumina reads were re‑mapped to the polished assembly. A summary of variants as well as the transition/transversion ratio are shown. 
-
-### Results:
-Polished Assembly Variant Summary:
-
-| Metric                     | Value |
-|---------------------------|-------|
-| **Total variants**        | 10    |
-| **SNPs**                  | 8     |
-| **Indels**                | 2     |
-| **MNPs**                  | 0     |
-| **Multiallelic sites**    | 0     |
-
-Transition/Transversion Ratio:
-| Metric              | Value |
-|--------------------|-------|
-| **Transitions (ts)**     | 5     |
-| **Transversions (tv)**   | 3     |
-| **ts/tv ratio**          | **1.67** |
-
-The final VCF contained only **10** variants across the entire genome, indicating high confidence in the quality of the sequence. On the other hand, the ts/tv ratio is good. 9 out of the 10 variant positions were strongly supported by high Illumina depth(bin) of  ≥77x, which means that the accuracy of the polished assembly were fairly strong/confident.  Essentially, the polished assembly is nearly error-free and is good for downstream analysis and can be used for synteny evaluation. 
-
----
-
 ## Synteny QC (Mummerplot):
 Synteny was assessed by aligning the polished E745 assembly against a closely related complete E. faecium reference genome (strain SRR24, RefSeq [GCF_009734005.1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009734005.1/))
 

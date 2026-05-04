@@ -66,9 +66,7 @@ This project includes (mandatory):
 |------|-------------|----------|
 | 1 | Assembly quality metrics | QUAST |
 | 2 | (extra) Gene percentage%| BUSCO|
-| 2 | Coverage estimation | samtools, bcftools|
-| 3 | Error inspection | samtools, bcftools |
-| 5 | Synteny quality control | MUMmerplots |
+| 3 | (extra) Synteny quality control | MUMmerplots |
 
 **Input**
 - Assembled genome (*fasta*)
@@ -78,15 +76,11 @@ This project includes (mandatory):
 **Process**
 - Quality assessment with **QUAST**
 - (extra for grade 4/5) Gene percentage% with **BUSCO** 
-- Coverage estimation using **bcftools and samtools**
-- Error inspection using **bcftools and samtools**
-- Synteny quality control via MUMmerplot
+- (extra) Synteny quality control via MUMmerplot
 
 **Output**
 - Quality metrics report (*html*)
 - (extra for grade 4/5) Gene percentage%/Report (*txt*)
-- Coverage depth statistics (*bam*)
-- Variant calls (*vcf*)
 - QC Plot (*png*)
 ---
 
@@ -138,7 +132,7 @@ This project includes (mandatory):
 | Step | Description | Software |
 |------|-------------|----------|
 | 1 | Download Illumina RNA‑seq paired-end reads  |  |
-| 2 | Quality control | FastQC |
+| 2 | Quality control | FastQC | befroe and after trimming |
 | 3 | Reads preprocessing/Trimming | Trimmomatic |
 | 4 | Alignment to *my assembled genome* | BWA |
 | 5 | Read counting | HTSeq |

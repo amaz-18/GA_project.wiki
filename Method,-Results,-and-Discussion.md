@@ -71,7 +71,7 @@ Polishing produced 10 contigs and while main chromosomal contig increased by ~80
 ## Quality metrics (QUAST):
 ### Results:
 
-| Metric                  | Unpolished Assembly | Polished Assembly |
+| Metric                  | Assembly | Polished Assembly |
 |-------------------------|---------------------|-------------------|
 | # contigs               | 10                  | 10                |
 | Total length (bp)       | 3,155,800           | 3,155,926         |
@@ -98,15 +98,22 @@ Summary:
 |----------------------------------|-------|-------|
 | Total genome size                | 3,155,926 bp | 10 contigs |
 | Total annotated features         | 3164  | CDS + RNA features with locus tags |
-| Protein‑coding genes (CDS)       | 3078  | From Prodigal |
-| Functionally annotated CDS       | ~1779 | After IS/AMR/swissprot/HAMAP searches |
+| Protein‑coding genes (CDS)       | 3078  |  |
+| Functionally annotated CDS       | ~1779 |  |
 | Hypothetical proteins            | 1299  | Remaining proteins |
-| Unique gene names                | 1183  |  |
 | tRNA genes                       | 86    |  |
-| rRNA genes                       | 0     | rRNA prediction skipped |
-| Possible pseudogenes             | Many  | Multiple IS elements & transporters flagged |
 | Duplicate gene names fixed       | 192   |  |
 
+---
+# D. Synteny comparison
+---
+Closely related reference genome: E. faecium (strain SRR24, RefSeq [GCF_009734005.1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009734005.1/))
 
+### Results:
 
+---
+# E. RNA-seq Analysis
+---
+## Reads QC - before trimming:
+### Results:
 

@@ -114,6 +114,26 @@ Closely related reference genome: E. faecium (strain SRR24, RefSeq [GCF_00973400
 ---
 # E. RNA-seq Analysis
 ---
-## Reads QC - before trimming:
+## Raw Reads QC - before trimming:
+### Results:
+
+---
+## Trimming (Trimmomatic):
+### Results:
+
+---
+## Reads QC - after trimming:
+### Results:
+
+---
+## Mapping:
+### Results:
+
+---
+## Read counting:
+### Results:
+
+---
+## Differential expression:
 ### Results:
 

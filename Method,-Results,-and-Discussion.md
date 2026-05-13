@@ -1,10 +1,11 @@
 # Methods:
 ---
 
+
 # A. Assembly
 ---
 
-## Genome assembly:
+## Genome assembly (Canu):
 ### Results:
 
 Structural properties of the raw long‑read assembly:
@@ -12,8 +13,6 @@ Structural properties of the raw long‑read assembly:
 [UNITIGGING/CONTIGS]
 -- Found, in version 1, after unitig construction:
 --   contigs:      9 sequences, total length 3146378 bp (including 1 repeats of total length 7042 bp).
---   bubbles:      1 sequences, total length 15023 bp.
---   unassembled:  27 sequences, total length 147705 bp.
 --
 -- Contig sizes based on genome size 3.2mbp:
 
@@ -37,7 +36,7 @@ Based on this, gap-closing (Spades) is not really needed because it will only ma
 
 ---
 
-## Polishing:
+## Polishing (BWA):
 Polishing corrects sequencing errors in long‑read assemblies, improving gene prediction accuracy and reducing false SNPs in downstream analyses.
 
 ### Results:
@@ -90,10 +89,9 @@ The quast report confirms; 10 contigs with a total length of 3.16 Mb. Contiguity
 # C. Annotation
 ---
 
-## Structural + Functional Annotation:
-### Results:
+## Structural + Functional Annotation (Prokka):
+### Results summary:
 
-Summary:
 | Feature Type                     | Count | Notes |
 |----------------------------------|-------|-------|
 | Total genome size                | 3,155,926 bp | 10 contigs |
@@ -105,35 +103,29 @@ Summary:
 | Duplicate gene names fixed       | 192   |  |
 
 ---
-# D. Synteny comparison
+# D. Synteny (Mummerplot)
 ---
-Closely related reference genome: E. faecium (strain SRR24, RefSeq [GCF_009734005.1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009734005.1/))
+
+Synteny was assessed by aligning the polished E745 assembly against a closely related complete E. faecium reference genome (strain SRR24, RefSeq [GCF_009734005.1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009734005.1/))
 
 ### Results:
+<img width="400" height="400" alt="synteny" src="https://github.com/user-attachments/assets/2091add0-44a1-415b-b795-87f21159a19e" />
 
 ---
 # E. RNA-seq Analysis
 ---
-## Raw Reads QC - before trimming:
-### Results:
-
----
-## Trimming (Trimmomatic):
-### Results:
-
----
-## Reads QC - after trimming:
-### Results:
-
----
-## Mapping:
+## Reads Quality control (FastQC) - before  and after trimming:
 ### Results:
 
 ---
 ## Read counting:
-### Results:
+### Results summary:
 
 ---
 ## Differential expression:
 ### Results:
+
+---
+# Discussion
+
 

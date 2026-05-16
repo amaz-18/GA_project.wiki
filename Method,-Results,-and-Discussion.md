@@ -139,11 +139,12 @@ Figure 2a-b. Per-base quality results of raw rna reads before triming using rand
 </table>
 Figure 2c-d. Per-base quality results of raw rna reads after trimming using random serum and control replicates.
 
+---
 These FastQC results show that reads quality was already a pass before trimming but after trimming some adapters and other contamination, the quality improved. 
 
 ---
 ## Read mapping & counting:
-# Summary
+### Summary
 
 | Sample | Total reads | Mapped (%) | Properly paired (%) |
 |--------|-------------|------------|----------------------|
@@ -157,6 +158,7 @@ These FastQC results show that reads quality was already a pass before trimming 
 All six RNA‑seq samples showed high alignment quality to the reference genome. Total read counts ranged from 44–52 million per sample and the mapping rates were fairly high with 96.34–97.02% of reads properly paired. These results show that the reads quality is good for getting accurate read counts which will be useful for differential expression.
 
 On the other hand, each count file of the six samples had approximately 3000 expressed genes
+
 ---
 ## Differential expression:
 

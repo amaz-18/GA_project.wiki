@@ -1,6 +1,16 @@
 # Methods:
 ---
 
+All computational analyses below were executed on UPPMAX pelle and submitted as batch jobs (sbatch) via the Slurm. 
+
+### Genome assembly
+Whole-genome de novo assembly of _E. faecium_ E745  strain was performed using raw PacBio long read sequences and clean Illumina short read sequences. Before assembly a quality check was done on the reads using FastQC. Next, the raw long reads used in Canu as part of forming the assembly where internal correcting and trimming was done. Extra correcting was done in the form of hybrid polishing where the initial assembly was polished and aligned with the Illumina short reads to account for errors. This was executed using BWA.
+
+Following this, an assembly evaluation was done. Using QUAST the overall contiguity, completeness, and base-level quality metrics of both the unpolished and polished assemblies were calculated and compared. Next the structural and functional annotations of the final polished genome was done through Prokka which predicted and produced the number of genomic features (protein coding genes, tRNAs, and hypothetical/uncharacterized proteins). These annotations were later used for the visualisations of the differential expression analyses. 
+
+Lastly, the polished E745 assembly was aligned against the complete, closely related _E. faecium_ reference genome (strain SRR24, RefSeq GCF_009734005.1) and visualized using MUMmer. This strain was used as it is a high quality, circular genome that shares high sequence identity to the assembly E745 strain and is good way to see if the synteny comparison is reliable in seeing structural variation.
+
+### RNA sequencing and Differential expression 
 
 # RESULTS
  
@@ -197,7 +207,7 @@ Figure 4. Heatmap of Top 20 differentially expressed genes (Serum vs. Control)
 
 ---
 
-The paper got round 860 DGS (with thresholds q < 0.001, |log2FC| > 1, |log2FC| < -1). The same thresholds were applied to this analysis and this what was identified:
+The paper got round 860 DGS (with thresholds q < 0.001, log2FC > 1, log2FC < -1). The same thresholds were applied to this analysis and this what was identified:
 
 | Category        | Count |
 |-----------------|-------|

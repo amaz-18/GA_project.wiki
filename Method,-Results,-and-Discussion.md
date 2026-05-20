@@ -6,6 +6,8 @@
  
 A. Assembly
 ---
+## Reads quality control (FastQC):
+
 
 ## Genome assembly (Canu):
 
@@ -14,6 +16,8 @@ Structural properties of the raw long‑read assembly:
 [UNITIGGING/CONTIGS]
 -- Found, in version 1, after unitig construction:
 --   contigs:      9 sequences, total length 3146378 bp (including 1 repeats of total length 7042 bp).
+--   bubbles:      1 sequences, total length 15023 bp.
+--   unassembled:  27 sequences, total length 147705 bp.
 --
 -- Contig sizes based on genome size 3.2mbp:
 
@@ -30,8 +34,21 @@ tig00000009     24834
 tig00000010     15455
 tig00000011     7042
 ```
+### Assembly summary:
+* **tig00000001 (Chromosome):** ~2.77 Mb
+* **tig00000002 (Mega-plasmid):** ~218 kb
+* **tig00000003 - tig00000009 (Plasmids):** Remaining ~147 kb combined.
 
-The Canu assembly produced 10 contigs with a total length of about 3.15 Mb, which is very close to the expected 3.2 Mb for this bacteria. Most of the genome is already captured in one large contig (~2.78 Mb), while the remaining contigs are much smaller. This shows that the PacBio long‑read data worked well and gave a mostly complete and fairly continuous assembly.
+### PacBio Read Statistics
+| Metric | Raw Data | After Canu Correction |
+| :--- | :--- | :--- |
+| **Total Reads** | 100,836 | 13,877 |
+| **Total Bases** | 533.8 Mb | 128.0 Mb |
+| **Estimated Coverage** | ~166x | ~40x |
+| **Read N50** | 7,019 bp | 9,039 bp |
+| **Mean Read Length** | 5,500 bp | 9,224 bp |
+
+The Canu assembly produced 9 contigs with a total length of about 3.15 Mb, which is very close to the expected 3.2 Mb for this bacteria. Most of the genome is already captured in one large contig (~2.78 Mb), while the remaining contigs are much smaller and are likely plasmids. This shows that the PacBio long‑read data worked well and gave a mostly complete and fairly continuous assembly.
 
 ---
 
@@ -78,7 +95,7 @@ Polishing produced 10 contigs and while main chromosomal contig increased by ~80
 | L90                     | 2                   | 2                 |
 | Ns per 100 kbp          | 0.00                | 6.02              |
 
-The quast report confirms; 10 contigs with a total length of 3.15 Mb. Contiguity was high, with an N50 of 2.78 Mb and an L50 of 1, indicating that most of the genome is captured in a single large contig. The GC content (37.79%) but after polishing, the assembly contained a small number of ambiguous bases (6.02 Ns per 100 kbp), which reflects positions where short‑read evidence was insufficient for confident base calling. Despite this minor increase in Ns, polishing improved overall base‑level accuracy, resulting in a cleaner and more reliable final assembly.
+The quast report confirms; 10 contigs with a total length of 3.15 Mb. Contiguity was high, with an N50 of 2.78 Mb and an L50 of 1, indicating that most of the genome is captured in a single large contig. The GC content (37.79%) is seen to be good but after polishing, the assembly contained a small number of ambiguous bases (6.02 Ns per 100 kbp), which reflects positions where short‑read evidence was insufficient for confident base calling. Despite this minor increase in Ns, polishing improved overall base‑level accuracy, resulting in a cleaner and more reliable final assembly.
 
 ---
 
@@ -94,21 +111,23 @@ The quast report confirms; 10 contigs with a total length of 3.15 Mb. Contiguity
 | Total annotated features         | 3164  | CDS + RNA features with locus tags |
 | Protein‑coding genes (CDS)       | 3078  |  |
 | Functionally annotated CDS       | ~1779 |  |
-| Hypothetical proteins            | 1299  | Remaining proteins |
+| Hypothetical proteins            | 1299  | uncharacterized proteins |
 | tRNA genes                       | 86    |  |
 | Duplicate gene names fixed       | 192   |  |
 
 For the functional annotation results roughly 3164 genomic features were identified of which 3078 were protein-coding genes (CDS), although over 50% of those were functionally annotated there is still a large portion of those genes that were uncharacterized (i.e. hypothetical proteins). But that doesn't mean that any of these hypothetical proteins are biologically insignificant, only that it would make it difficult to perform enrichment analyses as they cannot be assigned gene ontology terms or pathways and some important information can be hidden in some of these hypothetical proteins.
 
 ---
-# D. Synteny (Mummerplot)
+# D. Synteny (MUMmer)
 ---
 
 <img width="400" height="400" alt="synteny" src="https://github.com/user-attachments/assets/2091add0-44a1-415b-b795-87f21159a19e" />
 
 Figure 1. 
 
-Synteny was assessed by aligning the polished E745 assembly against a closely related complete E. faecium reference genome (strain SRR24, RefSeq [GCF_009734005.1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009734005.1/)). In this figure, our E745 assembled genomes is structurally consistent with the reference genome as it can be seen that most of the contigs align diagonally in the form of dots (i.e. alignment blocks) where the blue colour represent the forward alignment and the purple is the reverse. The long diagonal streaks suggest strong structural conservation and the scattered dots suggest inversions, rearrangements and some strain specific regions. Overall, the synteny comparison confirms that our assembly strain is accurate and closely related to the the reference strain. 
+Synteny was assessed by aligning the polished E745 assembly against a closely related complete E. faecium reference genome (strain SRR24, RefSeq [GCF_009734005.1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009734005.1/)).
+
+In this plot, our E745 assembled genomes is structurally consistent with the reference genome as it can be seen that most of the contigs align diagonally in the form of dots (i.e. alignment blocks) where the purple colour represent the forward alignment and the blue is the reverse. The long diagonal streaks suggest strong structural conservation which is likely an inversion in the chromosome in relation to the reference genome. Overall, the synteny comparison confirms that our assembly strain is accurate and closely related to the the reference strain. 
 
 ---
 # E. RNA-seq Analysis

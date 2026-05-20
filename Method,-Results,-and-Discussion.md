@@ -186,7 +186,7 @@ The paper got round 860 DGS (with thresholds q < 0.001, |log2FC| > 1, |log2FC| <
 | Upregulated     | 366   |
 | Downregulated   | 340   |
 
-Below is the list of the Top 20 significantly differentially expressed genes across all samples/conditions:
+Below is the list of the Top 20 significantly differentially expressed genes, ranked according to adjusted p-values, across all samples:
 | Rank | Locus tag(ID)        | Gene Name | Product                                                         | log2FC     | padj          |
 |------|-----------|-----------|------------------------------------------------------------------|------------|----------------|
 | 1    | EFA_01505 | EFA_01505 | hypothetical protein                                             | 7.892914   | 0.000000e+00  |

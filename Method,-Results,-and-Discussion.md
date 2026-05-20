@@ -3,6 +3,10 @@
 
 All computational analyses below were executed on UPPMAX pelle and submitted as batch jobs (sbatch) via the Slurm. 
 
+Differential expression visualisation were done though R
+
+All scripts can be found in the ```/code``` directory. 
+
 ### Genome assembly
 Whole-genome de novo assembly of _E. faecium_ E745  strain was performed using raw PacBio long read sequences and clean Illumina short read sequences. Before assembly a quality check was done on the reads using FastQC. Next, the raw long reads used in Canu as part of forming the assembly where internal correcting and trimming was done. Extra correcting was done in the form of hybrid polishing where the initial assembly was polished and aligned with the Illumina short reads to account for errors. This was executed using BWA and BCFtools was used for variant calling and to apply the correction variants. 
 

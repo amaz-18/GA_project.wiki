@@ -8,7 +8,7 @@ Differential expression visualisation were done though R
 All scripts can be found in the ```/code``` directory. 
 
 ### Genome assembly
-Whole-genome de novo assembly of _E. faecium_ E745  strain was performed using raw PacBio long read sequences and clean Illumina short read sequences. Before assembly a quality check was done on the reads using FastQC. Next, the raw long reads used in Canu as part of forming the assembly where internal correcting and trimming was done. Extra correcting was done in the form of hybrid polishing where the initial assembly was polished and aligned with the Illumina short reads to account for errors. This was executed using BWA and BCFtools was used for variant calling and to apply the correction variants. 
+Whole-genome de novo assembly of _E. faecium_ E745  strain was performed using raw PacBio long read sequences and clean Illumina short read sequences. The raw long reads was used in Canu as part of forming the assembly where internal correcting and trimming was done. Extra correcting was done in the form of hybrid polishing where the initial assembly was polished and aligned with the Illumina short reads to account for errors. This was executed using BWA and BCFtools was used for variant calling and to apply the correction variants. 
 
 Following this, an assembly evaluation was done. Using QUAST the overall contiguity, completeness, and base-level quality metrics of both the unpolished and polished assemblies were calculated and compared. Next the structural and functional annotations of the final polished genome was done through Prokka which predicted and produced the number of genomic features (protein coding genes, tRNAs, and hypothetical/uncharacterized proteins). These annotations were later used for the visualisations of the differential expression analyses. 
 
@@ -16,13 +16,18 @@ Lastly, the polished E745 assembly was aligned against the complete, closely rel
 
 ### RNA sequencing and Differential expression 
 
+Before starting the RNA sequencing analysis, pre-processing and quality control of the rna sequencing reads (3 replicates for both serum and rich medium) must be done. A FastQC quality check was performed on the raw rna sequencing reads and their basic statistics and graphs were analysed. Next, adapter trimming was conducted on the reads using Trimmomatic to remove adapter sequences and other low quality bases that would interfere with mapping. After trimming another round of quality checking through FastQC was done and the raw and post-trim results were compared and if the results were good enough then read mapping was done.
+
+The trimmed rna reads were then mapped to the E745 assembled genome and this was executed through BWA, while SAMtools were used for indexing. Following mapping, counting of the genomic features was done through HTseq using the file generated from annotation. These counting (i.e. expressed genes) results were then used for differential expression analysis. 
+
+To identify which of these expressed genes were statistically significant (i.e. differentially expressed) between the serum samples vs. rich mediums (control), the analyses was conducted via R using the DEseq2 package. Genes were considered significantly differentially expressed if the log2fold thresholds were < -1 or > 1 and the adjusted p-value (FDR) < 0.001, which were the same setting of the journal article being reproduced. 
+
+Visualisation of the differentially expressed genes (DEGs) including a volcano plot and a hierarchical heatmap of the Top20 DEGs of serum vs rich medium were generated through R and used for further analysis and compared to the original journal article. 
+
 # RESULTS
  
 A. Assembly
 ---
-## Reads quality control (FastQC):
-
-
 ## Genome assembly (Canu):
 
 Structural properties of the raw long‑read assembly:
@@ -148,49 +153,80 @@ In this plot, our E745 assembled genomes is structurally consistent with the ref
 ---
 ## Reads Quality control (FastQC)
 
-One representative replicate per sample (serum vs. control) was picked to show the the quality scores before and after trimming.
+One representative replicate was picked to show the the read qualities scores before and after trimming.
 
 ### Before Trimming:
 <table>
   <tr>
     <td align="center">
       <img src="https://github.com/user-attachments/assets/17b36219-86c7-45af-8084-a0193b9c9c18" width="350" />
-      <br>Serum replicate
+      <br>Per-base Sequence Quality
     </td>
     <td align="center">
-      <img src="https://github.com/user-attachments/assets/1d82b058-f257-4338-ad9f-0269bfc3453b" width="350" />
-      <br>Control replicate
+      <img src="https://github.com/user-attachments/assets/b3e1bf3f-757c-41f6-82d2-0aae651a1d3d" width="350" />
+      <br>Per-sequence GC Content
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="https://github.com/user-attachments/assets/0ddd8b1c-af8e-48a3-a501-f292e367a0cd" width="350" />
+      <br>Adapter Content
     </td>
   </tr>
 </table>
-Figure 2a-b. Per-base quality results of raw rna reads before triming using random serum and control replicates.
+
+These FastQC results show that reads quality was already relatively high and a pass, however the GC content and the adapter contents where not good. A 'normal' GC content should be around 37% but in this graph it is arounf 49% this indicated that there are some other transcript materials present, likely rRNA. Regarding the adapters, it can be seen that the Illumina universal adapters go over 30% while the other remain relatively low, which tells us that trimming is needed.
+
 
 ### After Trimming:
+Quality Control Summary (Trimmomatic)
+
+| Sample | Input Read Pairs | Both Surviving (PE Count) | Both Surviving (%) | Forward Only (%) | Dropped (%) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **SERUM_ERR1797969** | 25,937,368 | 12,827,233 | 49.45% | 44.78% | 5.20% |
+| **SERUM_ERR1797970** | 26,634,380 | 14,416,787 | 54.13% | 39.71% | 5.56% |
+| **SERUM_ERR1797971** | 27,609,615 | 13,770,731 | 49.88% | 42.93% | 6.65% |
+| **CTRL_ERR1797972** | 27,078,884 | 13,470,821 | 49.75% | 43.65% | 6.07% |
+| **CTRL_ERR1797973** | 23,953,340 | 13,417,178 | 56.01% | 38.55% | 4.84% |
+| **CTRL_ERR1797974** | 23,240,177 | 12,144,681 | 52.26% | 41.51% | 5.69% |
+
 <table>
   <tr>
-    <td align="center"><img src="https://github.com/user-attachments/assets/10177578-c92f-4eb8-bd7a-33449e6c82af" width="350"/><br>Serum replicate</td>
-    <td align="center"><img src="https://github.com/user-attachments/assets/e778c152-ab0a-477e-8da1-f0b834296ad9" width="350"/><br>Control replicate</td>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/7b0c4281-0b89-4a87-bcde-15b351222e36" width="350" />
+      <br>Per-base Sequence Quality
+    </td>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/4564e4ed-b9ad-4990-9e6f-83f2714bfa35" width="350" />
+      <br>Per-sequence GC Content
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="https://github.com/user-attachments/assets/b030f054-1a87-40c9-8078-f7d826c4d8e2" width="350" />
+      <br>Adapter Content
+    </td>
   </tr>
 </table>
-Figure 2c-d. Per-base quality results of raw rna reads after trimming using random serum and control replicates.
 
----
-These FastQC results show that reads quality was already a pass before trimming but after trimming some adapters and other contamination, the quality improved. 
+These FastQC results show that reads quality  
 
 ---
 ## Read mapping & counting:
 ### Summary
 
-| Sample | Total reads | Mapped (%) | Properly paired (%) |
-|--------|-------------|------------|----------------------|
-| SERUM_ERR1797969 | 48,946,767 | 97.72% | 96.70% |
-| SERUM_ERR1797970 | 50,936,203 | 97.84% | 96.80% |
-| SERUM_ERR1797971 | 51,948,666 | 97.10% | 96.34% |
-| CTRL_ERR1797972 | 50,936,203 | 97.84% | 96.80% |
-| CTRL_ERR1797973 | 45,167,542 | 98.14% | 97.02% |
-| CTRL_ERR1797974 | 43,607,882 | 97.59% | 96.49% |
+| Sample | Total reads | Mapped (%) | Properly paired (%) | No Feature (rRNA) | Ambiguous |
+|--------|-------------|------------|---------------------|-------------------|-----------|
+| SERUM_ERR1797969 | 12,827,233 | 97.72% | 96.70% | 22,824,184 | 5,491 |
+| SERUM_ERR1797970 | 14,416,787 | 97.84% | 96.80% | 23,187,807| 9,348 |
+| SERUM_ERR1797971 | 13,770,731 | 97.10% | 96.34% | 23,790,782 | 8,526 |
+| CTRL_ERR1797972 | 13,470,821 | 97.84% | 96.80% | 23,808,315 | 10,521 |
+| CTRL_ERR1797973 | 13,417,178 | 98.14% | 97.02% | 21,195,765 | 11,658 |
+| CTRL_ERR1797974 | 12,144,681 | 97.59% | 96.49% | 20,268,461 | 12,679 |
 
 All six RNA‑seq samples showed high alignment quality to the assembled genome. Total read counts ranged from 44–52 million per sample and the mapping rates were fairly high with 96.34–97.02% of reads properly paired. These results show that the reads quality is good for getting accurate read counts which will be useful for differential expression.
+
+After alignment the counting was done and just to note, in the script i strictly set the feature type parameter to 'CDS' as I only want to count expressed protein-coding genes. That is why the 'no feature' column had such a high number of reads as the other counts (rRNA) were essentially not included. By excluded them I wanted to see the true expression in the serum environment. This does cause a limitation though, as this also excluded non-coding RNAs as well as some regulatory RNA which may have reduced the number of significantly expressed genes later in the DE analysis as some bacteria do use these types of genes to adapt to various stresses in the environment. 
 
 On the other hand, each count file of the six samples had approximately 3000 expressed genes.
 

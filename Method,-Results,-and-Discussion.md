@@ -24,7 +24,7 @@ To identify which of these expressed genes were statistically significant (i.e. 
 
 Visualisation of the differentially expressed genes (DEGs) including a volcano plot and a hierarchical heatmap of the Top20 DEGs of serum vs rich medium were generated through R and used for further analysis and compared to the original journal article. 
 
-# RESULTS
+# RESULTS & DISCUSSION
  
 A. Assembly
 ---
@@ -209,7 +209,7 @@ Quality Control Summary (Trimmomatic)
   </tr>
 </table>
 
-These FastQC results show that reads quality  
+These FastQC results show that reads quality imporved a little, however the GC content results are still higher than usual after trimming being at roughly 42%. The positive is that the adapter content has dropped significantly which tells us trimming worked and can proceed with mapping. 
 
 ---
 ## Read mapping & counting:
@@ -282,6 +282,18 @@ Below is the list of the Top 20 significantly differentially expressed genes, ra
 ---
 # Biological Interpretations
 
+Now to compare with the journal article. As mentioned,  I identified 706 significantly DEGs which is slightly less than what was identified in the articles. The Top20 DEGs revealed the same results that were reports by the article regarding metabolic genes involved in nucleotide biosynthesis and carbohydrate metabolism. 
 
+The most important genes that I identified and matched (purH, purL, purM, PurB and purD) are involved in purine biosynthesis. The fact that they were upregulated in the serum samples proves that the bacteria has to build their own nutrients to survive the human serum environment. This also highlights that this metabolic shift is essential for DNA and RNA replication and confirms that these genes function as critical fitness determinants for survival in the bloodstream. 
+
+The downregulated genes (cfiB, accA and fabH) are likely genes that had to be turned off or suppressed so that the bacteria is able to divert its energy to other roles in order to boost survival. 
+
+### Limitations
+
+There are some missing DEGs that were not reflected in my results that show up in the article and that could be due to the different and or adapted processing in the pipelines/scripts. For example, I didn't add other sequencing reads for the assembly such as Pacbio or Oxford nanopore. also, the use of a different reference genome is a factor too. A point to mention again, I filtered only for protein-coding genes (CDS) when doing the reads counting and this may have also missed some significant genes. By doing this I know this excluded non-coding RNAs as well as some regulatory RNA which may have reduced the number of significantly expressed genes as some bacteria do use these types of genes to adapt to various stresses in the environment. 
+
+Also, many of the DEGs seen in the volcano plot and in the heatmap are labelled as 'hypothetical proteins', basically genes that were uncharacterised during annotation. So some important information could have been missed and further analyses needed to be done.
+
+Overall, this project had a good outcome as many of the result along the various processes that I produced reflected the results in the journal articles with a few minor difference. 
 
 

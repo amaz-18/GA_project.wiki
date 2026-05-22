@@ -190,7 +190,7 @@ These FastQC results show that reads quality was already a pass before trimming 
 | CTRL_ERR1797973 | 45,167,542 | 98.14% | 97.02% |
 | CTRL_ERR1797974 | 43,607,882 | 97.59% | 96.49% |
 
-All six RNA‑seq samples showed high alignment quality to the reference genome. Total read counts ranged from 44–52 million per sample and the mapping rates were fairly high with 96.34–97.02% of reads properly paired. These results show that the reads quality is good for getting accurate read counts which will be useful for differential expression.
+All six RNA‑seq samples showed high alignment quality to the assembled genome. Total read counts ranged from 44–52 million per sample and the mapping rates were fairly high with 96.34–97.02% of reads properly paired. These results show that the reads quality is good for getting accurate read counts which will be useful for differential expression.
 
 On the other hand, each count file of the six samples had approximately 3000 expressed genes.
 

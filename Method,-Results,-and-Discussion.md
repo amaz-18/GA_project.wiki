@@ -224,7 +224,7 @@ These FastQC results show that reads quality imporved a little, however the GC c
 | CTRL_ERR1797973 | 13,417,178 | 98.14% | 97.02% | 21,195,765 | 11,658 |
 | CTRL_ERR1797974 | 12,144,681 | 97.59% | 96.49% | 20,268,461 | 12,679 |
 
-All six RNA‑seq samples showed high alignment quality to the assembled genome. Total read counts ranged from 44–52 million per sample and the mapping rates were fairly high with 96.34–97.02% of reads properly paired. These results show that the reads quality is good for getting accurate read counts which will be useful for differential expression.
+All six RNA‑seq samples showed high alignment quality to the assembled genome. Total read counts ranged between 12-14 million per sample and the mapping rates were fairly high with 96.34–97.02% of reads properly paired. These results show that the reads quality is good for getting accurate read counts which will be useful for differential expression.
 
 After alignment the counting was done and just to note, in the script i strictly set the feature type parameter to 'CDS' as I only want to count expressed protein-coding genes. That is why the 'no feature' column had such a high number of reads as the other counts (rRNA) were essentially not included. By excluded them I wanted to see the true expression in the serum environment. This does cause a limitation though, as this also excluded non-coding RNAs as well as some regulatory RNA which may have reduced the number of significantly expressed genes later in the DE analysis as some bacteria do use these types of genes to adapt to various stresses in the environment. 
 

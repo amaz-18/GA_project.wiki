@@ -62,5 +62,3 @@ The original assembly was already relatively good and had no misassemblies etc. 
 ---
 
 Extra analyses BUSCO and EggNOmapper were done but not included in the results and discussion  section. This is mentioned because their code and outputs can be found but their results are not interpreted.
-
-I acknowledge that I interpreted for only the Grade 3 (Basic) analyses. 

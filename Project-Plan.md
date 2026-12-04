@@ -212,8 +212,6 @@ This project includes (mandatory):
 <details>
   <summary><h2>Timeplan & Checkpoints</h2></summary>
 
-Here you can find my most recent [estimated time plan](https://docs.google.com/spreadsheets/d/1ZFtapo8rcNxomUI5GpQaFqv1WynFw8HE1l1pyOInYoQ/edit?gid=2110581557#gid=2110581557)
-
 | Work Area | Process | Day | Data | Tool/Software | Dedicated Working Time (hrs) | Estimated Time (mins/hrs) | Status |
 |-----------|---------|-----|------|----------------|-------------------------------|-----------------------------|--------|
 | Project Planning | Plan, mindmap | 10/4 | | | 9 | 12 | done |

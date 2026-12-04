@@ -1,5 +1,5 @@
 ## Assembly Polishing with illumina short reads (BWA) - extra analysis
-### Questions & *Results:
+### Questions & Results:
 
 *The results can be seen in the main results and discussion page
 
